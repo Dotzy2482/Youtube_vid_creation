@@ -5,7 +5,7 @@
 kalın altyazılar, Türkçe seslendirme, sentez müzik ve ses efektleri. Her şey kodla üretilir.
 Harici görsel, müzik ya da stok video kullanılmaz.
 
-- Final video: `output/karun-hazinesi-short.mp4` (1080×1920, 30 fps, ~91 sn, -14 LUFS)
+- Final video: `output/karun-hazinesi-short.mp4` (1080×1920, 30 fps, ~90 sn, -14 LUFS)
 - Kapak: `output/kapak.jpg`
 - Başlık, açıklama, etiketler ve kaynak listesi: `output/paylasim.md`
 

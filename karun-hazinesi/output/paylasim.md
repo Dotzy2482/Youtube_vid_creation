@@ -1,6 +1,6 @@
 # Paylaşım kiti: "İki Kez Çalınan Hazine"
 
-**Video:** `karun-hazinesi-short.mp4`, 1080×1920, 30 fps, ~91 sn
+**Video:** `karun-hazinesi-short.mp4`, 1080×1920, 30 fps, ~90 sn
 **Kapak:** `kapak.jpg`
 
 ## Başlık önerileri
