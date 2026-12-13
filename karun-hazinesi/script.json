@@ -1,0 +1,141 @@
+{
+  "title": "Karun Hazinesi: İki Kez Çalınan Denizatı",
+  "voice": "tr_TR-fahrettin-medium",
+  "length_scale": 0.95,
+  "lines": [
+    {
+      "id": "hook1",
+      "shot": "vitrine",
+      "pause": 0.15,
+      "cap": "Bu küçük altın denizatı tam iki kez çalındı."
+    },
+    {
+      "id": "hook2",
+      "shot": "shadow",
+      "pause": 0.35,
+      "cap": "Ve ikinci seferde mahkûm olan… onu korumakla görevli adamdı.",
+      "say": "Ve ikinci seferde mahkûm olan... | onu korumakla görevli adamdı."
+    },
+    {
+      "id": "lydia",
+      "shot": "king",
+      "pause": 0.1,
+      "cap": "Hikâye 2500 yıldan daha eskiye, Lidya'ya uzanıyor.",
+      "say": "Hikâye iki bin beş yüz yıldan daha eskiye, Lidya'ya uzanıyor."
+    },
+    {
+      "id": "karun",
+      "shot": "king",
+      "pause": 0.3,
+      "cap": "\"Karun kadar zengin\" lafını bilirsin. İşte o Karun, Lidya'nın kralıydı.",
+      "say": "Karun kadar zengin lafını bilirsin. İşte o Karun, Lidya'nın kralıydı."
+    },
+    {
+      "id": "dig",
+      "shot": "tumulus",
+      "pause": 0.1,
+      "cap": "1960'larda Uşak'ın Güre köyünde bir grup köylü, eski bir mezar tepesini gizlice kazıyor.",
+      "say": "Bin dokuz yüz altmışlı yıllarda, Uşak'ın Güre köyünde bir grup köylü, eski bir mezar tepesini gizlice kazıyor."
+    },
+    {
+      "id": "gold",
+      "shot": "tumulus",
+      "pause": 0.25,
+      "cap": "İçinden yüzlerce altın ve gümüş eser çıkıyor."
+    },
+    {
+      "id": "smuggle",
+      "shot": "route",
+      "pause": 0.3,
+      "cap": "Eserler kaçakçılarla yurt dışına çıkıyor ve New York'taki Metropolitan Müzesi'ne satılıyor.",
+      "say": "Eserler kaçakçılarla yurt dışına çıkıyor, ve Nev York'taki Metropolitan Müzesi'ne satılıyor."
+    },
+    {
+      "id": "curse1",
+      "shot": "curse",
+      "pause": 0.1,
+      "cap": "Efsaneye göre kazıya katılanların başına bir bir talihsizlik geliyor."
+    },
+    {
+      "id": "curse2",
+      "shot": "curse",
+      "pause": 0.3,
+      "cap": "Halk buna bir isim bile koyuyor: Karun'un laneti."
+    },
+    {
+      "id": "acar",
+      "shot": "journalist",
+      "pause": 0.25,
+      "cap": "Gazeteci Özgen Acar yıllarca iz sürüyor ve 1984'te hazinenin Metropolitan'da olduğunu belgeliyor.",
+      "say": "Gazeteci Özgen Acar yıllarca iz sürüyor, ve bin dokuz yüz seksen dörtte hazinenin Metropolitan'da olduğunu belgeliyor."
+    },
+    {
+      "id": "court1",
+      "shot": "court",
+      "pause": 0.1,
+      "cap": "Türkiye 1987'de dava açıyor.",
+      "say": "Türkiye bin dokuz yüz seksen yedide dava açıyor."
+    },
+    {
+      "id": "court2",
+      "shot": "court",
+      "pause": 0.3,
+      "cap": "1993'te hazine iade ediliyor: tam 363 parça eve dönüyor!",
+      "say": "Bin dokuz yüz doksan üçte hazine iade ediliyor. | Tam üç yüz altmış üç parça eve dönüyor!"
+    },
+    {
+      "id": "star",
+      "shot": "usak",
+      "pause": 0.3,
+      "cap": "Eserler Uşak'ta sergileniyor. Koleksiyonun yıldızı ise Kanatlı Denizatı broşu."
+    },
+    {
+      "id": "letter",
+      "shot": "letter",
+      "pause": 0.25,
+      "cap": "Ama 2006'da isimsiz bir ihbar mektubu geliyor: Vitrindeki broş sahte!",
+      "say": "Ama iki bin altıda isimsiz bir ihbar mektubu geliyor. | Vitrindeki broş, | sahte!"
+    },
+    {
+      "id": "swap",
+      "shot": "swap",
+      "pause": 0.2,
+      "cap": "İnceleme başlıyor ve korkulan doğrulanıyor: Orijinal broş, sahtesiyle değiştirilmiş."
+    },
+    {
+      "id": "reveal",
+      "shot": "reveal",
+      "pause": 0.3,
+      "cap": "Şüpheliler arasında kim mi var? Müzenin kendi müdürü!",
+      "say": "Şüpheliler arasında kim mi var? | Müzenin kendi müdürü!"
+    },
+    {
+      "id": "verdict",
+      "shot": "prison",
+      "pause": 0.3,
+      "cap": "2009'da mahkeme, müdür dahil 10 kişiye hapis cezası veriyor. Müdürün cezası: 12 yıl 11 ay.",
+      "say": "İki bin dokuzda mahkeme, müdür dahil on kişiye hapis cezası veriyor. Müdürün cezası, on iki yıl, on bir ay."
+    },
+    {
+      "id": "germany",
+      "shot": "germany",
+      "pause": 0.3,
+      "cap": "Peki gerçek broş nerede? Almanya'da ortaya çıkıyor ve 2013'te Türkiye'ye iade ediliyor.",
+      "say": "Peki gerçek broş nerede? Almanya'da ortaya çıkıyor, ve iki bin on üçte Türkiye'ye iade ediliyor."
+    },
+    {
+      "id": "outro",
+      "shot": "outro",
+      "pause": 0.15,
+      "cap": "Yani bu minik denizatı 2500 yaşından büyük, iki kez çalındı, üç ülke gezdi ve bugün yine Uşak'ta.",
+      "say": "Yani bu minik denizatı, iki bin beş yüz yaşından büyük. İki kez çalındı, üç ülke gezdi, ve bugün yine Uşak'ta."
+    },
+    {
+      "id": "cta",
+      "shot": "outro",
+      "pause": 0.9,
+      "cap": "Sence lanet mi, tesadüf mü? Yorumlara yaz.",
+      "say": "Sence lanet mi, | tesadüf mü? | Yorumlara yaz."
+    }
+  ]
+}

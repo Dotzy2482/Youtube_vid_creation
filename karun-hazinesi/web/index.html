@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Karun Hazinesi – render</title>
+<style>
+  @font-face { font-family: "Baloo"; font-weight: 800; src: url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Baloo"; font-weight: 800; src: url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Hand"; font-weight: 700; src: url(/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Hand"; font-weight: 700; src: url(/node_modules/@fontsource/caveat/files/caveat-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Mont"; font-weight: 900; src: url(/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Mont"; font-weight: 900; src: url(/node_modules/@fontsource/montserrat/files/montserrat-latin-ext-900-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #ov { position: absolute; inset: 0; pointer-events: none; font-family: "Baloo", sans-serif; }
+  .shot-ov { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; transform-origin: 50% 50%; will-change: transform, opacity; }
+
+  /* big centre caption, tall-tale style */
+  #cap { position: absolute; left: 40px; right: 40px; top: 1060px; height: 260px; display: flex;
+         align-items: center; justify-content: center; text-align: center; }
+  #cap span { font-family: "Baloo"; font-weight: 800; font-size: 132px; line-height: 0.95; color: #fff;
+              letter-spacing: 1px; -webkit-text-stroke: 22px #000; paint-order: stroke fill;
+              text-shadow: 0 10px 0 rgba(0,0,0,.55); display: inline-block; transform-origin: 50% 60%; }
+  #cap span.gold { color: #ffd23c; }
+  #cap span.red  { color: #ff4d4d; }
+  #cap span.cyan { color: #6fe3ff; }
+
+  /* chips (place / date labels) */
+  .chip { font-family: "Baloo"; font-weight: 800; font-size: 46px; color: #111; background: #fff;
+          padding: 10px 30px 4px; border-radius: 40px; border: 7px solid #000; white-space: nowrap;
+          box-shadow: 0 9px 0 rgba(0,0,0,.6); }
+  .chip.dark { background: #1b1b1f; color: #ffd23c; }
+  .stamp { font-family: "Mont"; font-weight: 900; color: #ff3b3b; border: 14px solid #ff3b3b; border-radius: 22px;
+           padding: 4px 34px 0; font-size: 120px; letter-spacing: 4px; background: rgba(255,255,255,.08);
+           text-shadow: 0 0 0 #000; white-space: nowrap; }
+  .sticker { font-family: "Baloo"; font-weight: 800; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill;
+             white-space: nowrap; text-shadow: 0 9px 0 rgba(0,0,0,.5); }
+  .bubble { font-family: "Baloo"; font-weight: 800; background: #fff; color: #111; border: 8px solid #000;
+            border-radius: 60px; padding: 22px 46px 12px; font-size: 64px; white-space: nowrap; box-shadow: 0 10px 0 rgba(0,0,0,.45); }
+  .bubble::after { content: ""; position: absolute; left: 90px; bottom: -48px; border: 26px solid transparent;
+                   border-top: 34px solid #000; }
+  .tag { font-family: "Baloo"; font-weight: 800; font-size: 30px; color: rgba(255,255,255,.85); letter-spacing: 2px;
+         background: rgba(0,0,0,.35); padding: 6px 18px 2px; border-radius: 12px; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #wipe { position: absolute; left: -10%; width: 120%; height: 120%; top: -10%; background: #0d0d12; opacity: 0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js",
+               "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="ov">
+    <div id="flash"></div>
+    <div id="cap"></div>
+    <div class="abs tag" id="temsili" style="left:40px; top:236px;">TEMSİLİ CANLANDIRMA</div>
+  </div>
+</div>
+<script type="module" src="/web/main.js"></script>
+</body>
+</html>
