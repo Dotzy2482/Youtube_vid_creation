@@ -54,11 +54,28 @@ def silent_gaps(x, sr, win=0.02, thr_db=-38, min_len=0.09):
     return gaps
 
 
+UNITS = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def tr_number(n):
+    """Turkish reading of an integer, used only to estimate how long it takes to say."""
+    out = ""
+    if n >= 1000:
+        k = n // 1000
+        out += ("" if k == 1 else UNITS[k]) + "bin"
+        n %= 1000
+    if n >= 100:
+        h = n // 100
+        out += ("" if h == 1 else UNITS[h]) + "yüz"
+        n %= 100
+    return out + TENS[n // 10] + UNITS[n % 10]
+
+
 def spoken_weight(word):
     w = re.sub(r"[^\wçğıöşüâîûÇĞİÖŞÜÂÎÛ0-9]", "", word)
-    digits = sum(c.isdigit() for c in w)
-    letters = len(w) - digits
-    return max(1.5, letters + digits * 4.5)
+    w = re.sub(r"\d+", lambda m: tr_number(int(m.group())), w)
+    return max(1.5, len(w))
 
 
 BREAK_RE = re.compile(r"[,.:;!?…]+[\"']?$")

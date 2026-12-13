@@ -34,7 +34,7 @@
       "id": "dig",
       "shot": "tumulus",
       "pause": 0.1,
-      "cap": "1960'larda Uşak'ın Güre köyünde bir grup köylü, eski bir mezar tepesini gizlice kazıyor.",
+      "cap": "1960'larda, Uşak'ın Güre köyünde bir grup köylü, eski bir mezar tepesini gizlice kazıyor.",
       "say": "Bin dokuz yüz altmışlı yıllarda, Uşak'ın Güre köyünde bir grup köylü, eski bir mezar tepesini gizlice kazıyor."
     },
     {
@@ -47,7 +47,7 @@
       "id": "smuggle",
       "shot": "route",
       "pause": 0.3,
-      "cap": "Eserler kaçakçılarla yurt dışına çıkıyor ve New York'taki Metropolitan Müzesi'ne satılıyor.",
+      "cap": "Eserler kaçakçılarla yurt dışına çıkıyor, ve New York'taki Metropolitan Müzesi'ne satılıyor.",
       "say": "Eserler kaçakçılarla yurt dışına çıkıyor, ve Nev York'taki Metropolitan Müzesi'ne satılıyor."
     },
     {
@@ -66,7 +66,7 @@
       "id": "acar",
       "shot": "journalist",
       "pause": 0.25,
-      "cap": "Gazeteci Özgen Acar yıllarca iz sürüyor ve 1984'te hazinenin Metropolitan'da olduğunu belgeliyor.",
+      "cap": "Gazeteci Özgen Acar yıllarca iz sürüyor, ve 1984'te hazinenin Metropolitan'da olduğunu belgeliyor.",
       "say": "Gazeteci Özgen Acar yıllarca iz sürüyor, ve bin dokuz yüz seksen dörtte hazinenin Metropolitan'da olduğunu belgeliyor."
     },
     {
@@ -93,7 +93,7 @@
       "id": "letter",
       "shot": "letter",
       "pause": 0.25,
-      "cap": "Ama 2006'da isimsiz bir ihbar mektubu geliyor: Vitrindeki broş sahte!",
+      "cap": "Ama 2006'da isimsiz bir ihbar mektubu geliyor: Vitrindeki broş… sahte!",
       "say": "Ama iki bin altıda isimsiz bir ihbar mektubu geliyor. | Vitrindeki broş, | sahte!"
     },
     {
@@ -113,21 +113,21 @@
       "id": "verdict",
       "shot": "prison",
       "pause": 0.3,
-      "cap": "2009'da mahkeme, müdür dahil 10 kişiye hapis cezası veriyor. Müdürün cezası: 12 yıl 11 ay.",
+      "cap": "2009'da mahkeme, müdür dahil 10 kişiye hapis cezası veriyor. Müdürün cezası: 12 yıl, 11 ay.",
       "say": "İki bin dokuzda mahkeme, müdür dahil on kişiye hapis cezası veriyor. Müdürün cezası, on iki yıl, on bir ay."
     },
     {
       "id": "germany",
       "shot": "germany",
       "pause": 0.3,
-      "cap": "Peki gerçek broş nerede? Almanya'da ortaya çıkıyor ve 2013'te Türkiye'ye iade ediliyor.",
+      "cap": "Peki gerçek broş nerede? Almanya'da ortaya çıkıyor, ve 2013'te Türkiye'ye iade ediliyor.",
       "say": "Peki gerçek broş nerede? Almanya'da ortaya çıkıyor, ve iki bin on üçte Türkiye'ye iade ediliyor."
     },
     {
       "id": "outro",
       "shot": "outro",
       "pause": 0.15,
-      "cap": "Yani bu minik denizatı 2500 yaşından büyük, iki kez çalındı, üç ülke gezdi ve bugün yine Uşak'ta.",
+      "cap": "Yani bu minik denizatı, 2500 yaşından büyük, iki kez çalındı, üç ülke gezdi, ve bugün yine Uşak'ta.",
       "say": "Yani bu minik denizatı, iki bin beş yüz yaşından büyük. İki kez çalındı, üç ülke gezdi, ve bugün yine Uşak'ta."
     },
     {
