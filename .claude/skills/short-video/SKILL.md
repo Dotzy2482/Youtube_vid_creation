@@ -24,7 +24,7 @@ python3 engine/tools/audio.py videos/<slug>        # music + SFX + voice chain -
 engine/tools/build.sh videos/<slug>                # all of the above + final mux -> output/<slug>-short.mp4
 ```
 
-Final mux: x264 crf 20, `loudnorm=I=-14:TP=-1.5`, AAC 192k, faststart.
+Final mux: x264 crf 23 (≈24 MB per 60 s; crf 20 was 68 MB), `loudnorm=I=-14:TP=-1.5`, AAC 192k, faststart.
 Run the full render in the background (`run_in_background`) and do audio,
 cover, docs meanwhile. `stills`/`sheet` also rewrite `cues.json`, so after
 changing only `ctx.cue(...)` lines you do not need to re-render frames.

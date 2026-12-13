@@ -23,7 +23,7 @@ python3 engine/tools/audio.py "$VID"
 
 # 4) final: -14 LUFS, AAC, faststart
 ffmpeg -y -loglevel error -i "$VID/build/video_silent.mp4" -i "$VID/build/mix.wav" -map 0:v -map 1:a \
-  -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -profile:v high -movflags +faststart \
+  -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -profile:v high -movflags +faststart \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -shortest \
   "$VID/output/$SLUG-short.mp4"
 echo "ready: $VID/output/$SLUG-short.mp4"

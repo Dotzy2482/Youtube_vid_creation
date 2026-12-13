@@ -58,6 +58,6 @@ asked for things not to clip into each other and nicer-drawn characters.
   not only dry WER — picks the clearest take for the mix.
 - espeak stress is wrong on Osman, efsane, hâkim, Aziz, Fatih, Sirkeci,
   Eminönü, Karaköy — try lexicon phoneme overrides (`[[...]]`).
-- Full render 1806 frames ≈ 30 min on 4 workers: always validate with
+- Result: 60.2 s, −14.3 LUFS, 24 MB (crf 23). Full render 1806 frames ≈ 27 min on 4 workers: always validate with
   `sheet`, `stills`, `check` first.
 - (Add the user's feedback on this video here.)
