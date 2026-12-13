@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Baloo"; font-weight: 800; src: url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+  @font-face { font-family: "Baloo"; font-weight: 800; src: url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+20A0-20C0; }
+  body { margin: 0; background: #7aa6c2; } canvas { width: 256px; height: 400px; margin: 4px; background: #c9b79a; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script></head>
+<body><div id="row"></div>
+<script type="module">
+import { Toon } from '/engine/web/toon.js';
+await document.fonts.load('800 80px Baloo', 'ŞİĞ₺');
+const list = (new URLSearchParams(location.search).get('l') || '').split(';');
+for (const item of list) {
+  if (!item) continue;
+  const [name, json] = item.split('|');
+  const t = new Toon(name);
+  t.set(JSON.parse(json || '{}')); t.draw();
+  document.getElementById('row').appendChild(t.canvas);
+}
+window.__ok = true;
+</script></body></html>

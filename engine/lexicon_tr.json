@@ -1,0 +1,4 @@
+{
+  "_doc": "Global pronunciation fixes for the Turkish TTS. Key: the word as written (lower case, apostrophes removed). Value: text to speak instead, or raw espeak phonemes in [[ ]]. Per-video overrides go in script.json \"lexicon\". Check the result with build/asr_report.json.",
+  "_example": "\"vatman\": \"vat man\""
+}

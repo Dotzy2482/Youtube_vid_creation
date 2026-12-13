@@ -2,7 +2,11 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Toon } from './toon.js';
-import { SHOTS } from './shots.js';
+
+// which video to render: index.html?v=videos/<slug>
+const VID = new URLSearchParams(location.search).get('v') || 'videos/karun-hazinesi';
+const { SHOTS } = await import(`/${VID}/shots.js`);
+const SCRIPT = await (await fetch(`/${VID}/script.json`)).json();
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('gl');
@@ -78,13 +82,13 @@ const ov = document.getElementById('ov');
 const capBox = document.getElementById('cap');
 const flashEl = document.getElementById('flash');
 
-function wordTime(lineId, prefix, edge = 's') {
+function wordTime(lineId, prefix, edge = 's', nth = 0) {
   const ln = TL.lines.find(l => l.id === lineId);
   if (!ln) throw new Error('no line ' + lineId);
   if (prefix === '^') return ln.start;
   if (prefix === '$') return ln.end;
   const p = norm(prefix);
-  const w = ln.words.find(w => norm(w.w).startsWith(p));
+  const w = ln.words.filter(w => norm(w.w).startsWith(p))[nth];
   if (!w) throw new Error(`word "${prefix}" not in ${lineId}`);
   return w[edge];
 }
@@ -134,12 +138,19 @@ function shake(cam, T, amp) {
 
 // vertical lens shift: the point the camera looks at lands at y = 960 - shift, so faces sit
 // above the caption band; fov is widened so the pixel scale stays the same.
-let frameId = 0, curIdx = 0, curLt = 0;
+let frameId = 0, curIdx = 0, curLt = 0, curT = 0;
+let KICKS = [];          // caption keyword times that get a small camera kick (script.json "punch")
+function lastBefore(arr, T, win) { let r = -1; for (const x of arr) { if (x <= T && T - x < win) r = x; } return r; }
 function applyLens(cam) {
   if (cam.userData.lensFrame === frameId) return;
   cam.userData.lensFrame = frameId;
   let fov = cam.fov;
-  if (curIdx > 0) fov *= lerp(1.14, 1, ease.out(clamp(curLt / 0.35)));
+  // punch-in after every cut (shot start or ctx.cut inside a shot)
+  const b = built[curIdx];
+  const lastCut = Math.max(curIdx > 0 ? b.start : -1, lastBefore(b.cuts, curT, 0.5));
+  if (lastCut >= 0 && curT - lastCut < 0.5) fov *= lerp(1.14, 1, ease.out(clamp((curT - lastCut) / 0.35)));
+  const kk = lastBefore(KICKS, curT, 0.6);
+  if (kk >= 0) { const d = curT - kk; fov *= 1 - (SCRIPT.punch ?? 0.045) * Math.min(1, d / 0.05) * Math.exp(-d * 6); }
   const shift = cam.userData.shift ?? 200, full = H + 2 * shift;
   cam.fov = 2 * Math.atan(Math.tan(fov * Math.PI / 360) * full / H) * 180 / Math.PI;
   cam.setViewOffset(W, full, 0, 2 * shift, W, H);
@@ -154,15 +165,16 @@ function project(v, cam) {
 }
 
 // ---------- captions ----------
-const KEY_RED = /^(çalındı|sahte|mahkûm|müdür|lanet|hapis|kaçakçı|talihsizlik|şüpheli|ceza|korumakla)/;
-const KEY_GOLD = /^(altın|karun|hazine|denizat|broş|363|2500|gümüş|zengin|yıldız|eser|parça)/;
-const KEY_CYAN = /^(\d{4}|new|york|almanya|uşak|metropolitan|türkiye|lidya|güre|1960)/;
+// caption colours: script.json "keywords": { "red": [...prefixes], "gold": [...], "cyan": [...] }
+const kw = (k) => { const a = (SCRIPT.keywords || {})[k] || []; return a.length ? new RegExp('^(' + a.map(x => norm(x)).join('|') + ')') : /^\b$/; };
+const KEY_RED = kw('red'), KEY_GOLD = kw('gold'), KEY_CYAN = kw('cyan');
 function buildChunks() {
   const out = [];
   for (const ln of TL.lines) {
     let cur = null;
     for (const w of ln.words) {
       const raw = w.w;
+      if (raw === '|' || raw === '||') continue;
       const t = raw.replace(/["“”]/g, '').replace(/[,.;:…]+$/, '').replace(/^…/, '');
       if (!t) continue;
       const hard = cur && /[.!?:…]["”]?$/.test(cur.raw);
@@ -207,7 +219,7 @@ let built = [];
 let env = null;
 
 window.setup = async () => {
-  TL = await (await fetch('/build/timeline.json')).json();
+  TL = await (await fetch(`/${VID}/build/timeline.json`)).json();
   await Promise.all([
     document.fonts.load('800 80px Baloo', 'çğıİöşüÇĞÖŞÜ'), document.fonts.load('700 80px Hand', 'çğıİöşü'),
     document.fonts.load('900 80px Mont', 'çğıİöşü'),
@@ -215,17 +227,21 @@ window.setup = async () => {
   const pm = new THREE.PMREMGenerator(renderer);
   env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   CH = buildChunks();
+  KICKS = CH.filter(c => c.cls).map(c => c.s + 0.04);
 
   TL.shots.forEach((sh, i) => {
     const def = SHOTS[sh.shot];
     if (!def) throw new Error('missing shot ' + sh.shot);
     const box = document.createElement('div'); box.className = 'shot-ov'; ov.insertBefore(box, capBox);
     const toons = [];
+    const cutsHere = [];
     const ctx = {
       THREE, env, D: sh.end - sh.start, index: i, start: sh.start,
-      at: (line, prefix, edge) => wordTime(line, prefix, edge) - sh.start,
+      at: (line, prefix, edge, nth) => wordTime(line, prefix, edge, nth) - sh.start,
       cue: (name, lt, gain = 1, dur = 0) => { cues.push({ name, t: +(sh.start + lt).toFixed(3), gain, dur: +(+dur).toFixed(3) }); },
       flash: (lt, dur = 0.12, amt = 0.8) => flashes.push({ t: sh.start + lt, dur, amt }),
+      // hard cut inside a shot (new angle): whip blur, punch-in and a whoosh, like a real cut
+      cut: (lt, gain = 0.45) => { cutsHere.push(sh.start + lt); cues.push({ name: 'whoosh', t: +(sh.start + lt - 0.06).toFixed(3), gain, dur: 0 }); },
       toon: (name, opts) => { const t = new Toon(name, opts); toons.push(t); return t; },
       el: (html, o = {}) => {
         const e = document.createElement('div'); e.className = 'abs ' + (o.cls || '');
@@ -233,11 +249,18 @@ window.setup = async () => {
         if (o.style) Object.assign(e.style, o.style);
         box.appendChild(e); return e;
       },
+      // mouth openness 0..1 for a character speaking the words of a narration line (lip flap)
+      talk: (line, lt) => {
+        const T = sh.start + lt, ln = TL.lines.find(l => l.id === line);
+        if (!ln) return 0;
+        for (const w of ln.words) if (T >= w.s && T <= w.e) { const k = (T - w.s) * 7.5; return 0.25 + 0.75 * Math.abs(Math.sin(k * Math.PI)); }
+        return 0;
+      },
       pop, camPath, shake, project, ease, clamp, lerp,
     };
     const s = def(ctx);
     s.camera.userData.fov0 = s.camera.fov;
-    built.push({ ...sh, ...s, box, toons, ctx });
+    built.push({ ...sh, ...s, box, toons, ctx, cuts: cutsHere });
     // whoosh on every cut except the first
     if (i > 0) cues.push({ name: 'whoosh', t: +(sh.start - 0.06).toFixed(3), gain: 0.55 });
   });
@@ -247,6 +270,64 @@ window.setup = async () => {
 
 window.getCues = () => cues.slice().sort((a, b) => a.t - b.t);
 
+// ---------- QA: things that intersect or cover faces ----------
+// Renders frame T, then reports (1) toons standing inside solid props, (2) toons inside each
+// other, (3) overlay stickers/caption covering a face. Props count as solid when they cast
+// shadows (room shells don't) unless userData.solid === false; toon blob shadows are skipped.
+window.checkOverlaps = (T) => {
+  const idx = window.renderAt(T);
+  const b = built[idx], issues = [];
+  const toons = b.toons.filter(t => t.group.visible && t.mesh.visible && t.group.parent && worldVisible(t.group));
+  const tb = toons.map(t => {
+    const p = new THREE.Vector3(); t.group.getWorldPosition(p);
+    const s = new THREE.Vector3(); t.group.getWorldScale(s);
+    return { t, p, r: t.width * 0.2 * s.x, h: t.height * 0.92 * s.y, name: t.name };
+  });
+  const solids = [];
+  b.scene.traverse(o => {
+    if (!o.isMesh || !o.castShadow || o.userData.solid === false || !worldVisible(o)) return;
+    let q = o, isToon = false; while (q) { if (q.userData && q.userData.toon) { isToon = true; break; } q = q.parent; }
+    if (isToon) return;
+    const box = new THREE.Box3().setFromObject(o);
+    if (box.isEmpty()) return;
+    solids.push({ o, box, name: o.name || o.userData.name || o.geometry.type });
+  });
+  for (const a of tb) {
+    for (const s of solids) {
+      const bx = s.box;
+      if (bx.max.y < a.p.y + 0.05 || bx.min.y > a.p.y + a.h) continue;           // below feet / above head
+      const cx = clamp(a.p.x, bx.min.x, bx.max.x), cz = clamp(a.p.z, bx.min.z, bx.max.z);
+      const d = Math.hypot(a.p.x - cx, a.p.z - cz);
+      if (d < a.r - 0.03) issues.push({ kind: 'toon-in-prop', toon: a.name, prop: s.name, depth: +(a.r - d).toFixed(2), at: [+a.p.x.toFixed(2), +a.p.z.toFixed(2)] });
+    }
+  }
+  for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) {
+    const a = tb[i], c = tb[j];
+    const d = Math.hypot(a.p.x - c.p.x, a.p.z - c.p.z);
+    if (d < (a.r + c.r) * 0.8 && Math.abs(a.p.y - c.p.y) < 0.5) issues.push({ kind: 'toon-in-toon', a: a.name, b: c.name, dist: +d.toFixed(2) });
+  }
+  // faces vs. overlay elements (screen space)
+  const faces = tb.map(a => {
+    const c = project(new THREE.Vector3(a.p.x, a.p.y + a.h * 0.75, a.p.z), b.camera);
+    const top = project(new THREE.Vector3(a.p.x, a.p.y + a.h * 0.9, a.p.z), b.camera);
+    const r = Math.abs(c.y - top.y) * 1.1;
+    return { name: a.name, x: c.x, y: c.y, r, z: c.z };
+  }).filter(f => f.z < 1 && f.x > -f.r && f.x < W + f.r && f.y > -f.r && f.y < H + f.r);
+  const els = [...b.box.querySelectorAll('.abs')].filter(e => e.style.display !== 'none' && +e.style.opacity > 0.3 && !e.dataset.nocheck);
+  if (capBox.firstChild) els.push(capBox.firstChild);
+  for (const e of els) {
+    const r = e.getBoundingClientRect();
+    for (const f of faces) {
+      const ox = Math.max(0, Math.min(r.right, f.x + f.r * 0.7) - Math.max(r.left, f.x - f.r * 0.7));
+      const oy = Math.max(0, Math.min(r.bottom, f.y + f.r * 0.7) - Math.max(r.top, f.y - f.r * 0.7));
+      const frac = (ox * oy) / (4 * f.r * f.r * 0.49);
+      if (frac > 0.12) issues.push({ kind: 'covers-face', el: (e.textContent || '').trim().slice(0, 24), toon: f.name, frac: +frac.toFixed(2) });
+    }
+  }
+  return { T, shot: b.shot, issues };
+};
+function worldVisible(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
+
 window.renderAt = (T) => {
   let idx = built.findIndex(b => T >= b.start && T < b.end);
   if (idx < 0) idx = built.length - 1;
@@ -254,7 +335,7 @@ window.renderAt = (T) => {
   const lt = T - b.start;
   built.forEach((x, i) => { x.box.style.display = i === idx ? 'block' : 'none'; });
 
-  frameId++; curIdx = idx; curLt = lt;
+  frameId++; curIdx = idx; curLt = lt; curT = T;
   b.camera.rotation.z = 0;
   b.camera.fov = b.camera.userData.fov0;
   const fx = b.update(lt, T) || {};
@@ -266,6 +347,10 @@ window.renderAt = (T) => {
   const nxt = built[idx + 1];
   if (nxt && nxt.start - T < 0.09) blur = Math.max(blur, 1 - (nxt.start - T) / 0.09);
   if (idx > 0 && lt < 0.16) blur = Math.max(blur, 1 - lt / 0.16);
+  for (const c of b.cuts) {
+    if (c > T && c - T < 0.09) blur = Math.max(blur, 1 - (c - T) / 0.09);
+    if (T >= c && T - c < 0.16) blur = Math.max(blur, 1 - (T - c) / 0.16);
+  }
   const dir = idx % 2 ? 1 : -1;
   post.uniforms.uBlur.value.set(dir * blur * 0.09, 0);
   post.uniforms.uTaps.value = blur > 0.02 ? 9 : 1;

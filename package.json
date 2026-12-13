@@ -1,7 +1,7 @@
 {
-  "name": "karun-hazinesi",
+  "name": "youtube-vid-creation",
   "version": "1.0.0",
-  "description": "",
+  "description": "Code-generated vertical shorts (engine + videos)",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

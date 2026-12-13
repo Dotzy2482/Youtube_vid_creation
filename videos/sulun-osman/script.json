@@ -1,0 +1,167 @@
+{
+  "title": "İstanbul'u Satan Adam: Sülün Osman",
+  "voice": "tr_TR-dfki-medium",
+  "length_scale": 0.82,
+  "takes": 4,
+  "punch": 0.045,
+  "lexicon": {},
+  "keywords": {
+    "red": [
+      "sattı",
+      "satan",
+      "satarım",
+      "kaybolur",
+      "yakalandı",
+      "dava",
+      "eşek",
+      "kimsesiz",
+      "mezar",
+      "suçlu",
+      "şerefim",
+      "zedelendi"
+    ],
+    "gold": [
+      "galata",
+      "kule",
+      "tramvay",
+      "vapur",
+      "taksim",
+      "kapora",
+      "senet",
+      "para",
+      "cebi",
+      "efsane",
+      "traktör",
+      "sülün"
+    ],
+    "cyan": [
+      "1984",
+      "istanbul",
+      "son",
+      "durak",
+      "aziz",
+      "nesin",
+      "vatman",
+      "hemşerim"
+    ]
+  },
+  "music_style": "caper",
+  "music": [
+    [
+      "tower",
+      "intro"
+    ],
+    [
+      "intro",
+      "groove"
+    ],
+    [
+      "laststop",
+      "stop"
+    ],
+    [
+      "court",
+      "groove"
+    ],
+    [
+      "ending",
+      "sad"
+    ],
+    [
+      "cta",
+      "groove"
+    ]
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "shot": "tower",
+      "cap": "Bu adam, Galata Kulesi'ni sattı.",
+      "pause": 0.08
+    },
+    {
+      "id": "hook2",
+      "shot": "montage",
+      "cap": "Sonra tramvayı, vapuru, hatta Taksim Meydanı'nı!",
+      "pause": 0.2
+    },
+    {
+      "id": "wink",
+      "shot": "wink",
+      "cap": "En azından… | İstanbul böyle anlatıyor.",
+      "pause": 0.15
+    },
+    {
+      "id": "name",
+      "shot": "intro",
+      "cap": "Adı Osman Ziya Sülün. Ama İstanbul onu, Sülün Osman diye tanır.",
+      "pause": 0.12
+    },
+    {
+      "id": "tactic",
+      "shot": "arrival",
+      "cap": "Taktiği çok basit: Şehre yeni gelmiş, cebi dolu birini bul.",
+      "pause": 0.1
+    },
+    {
+      "id": "pitch",
+      "shot": "pitch",
+      "cap": "Kulenin önüne getir: “Kule senin olursa, çıkan herkes sana para öder!”",
+      "pause": 0.12
+    },
+    {
+      "id": "deal",
+      "shot": "deal",
+      "cap": "Adam kaporayı verir, senedi imzalar… | Sülün Osman ortadan kaybolur.",
+      "pause": 0.2
+    },
+    {
+      "id": "legend",
+      "shot": "tram",
+      "cap": "Ama en efsanevi satışı şu: Traktör almaya gelen bir adam, tramvay alıyor.",
+      "pause": 0.1
+    },
+    {
+      "id": "paper",
+      "shot": "tram",
+      "cap": "Eline bir kâğıt: “Son durakta, bunu vatmana göster.”",
+      "pause": 0.15
+    },
+    {
+      "id": "stop",
+      "shot": "laststop",
+      "cap": "Vatman bağırıyor: “Hemşerim, son durak!” Adam kıpırdamıyor: “Ne inmesi? | Tramvay benim!”",
+      "pause": 0.3
+    },
+    {
+      "id": "caught",
+      "shot": "court",
+      "cap": "Defalarca yakalandı. Rivayete göre mahkemede şöyle dedi:",
+      "pause": 0.1
+    },
+    {
+      "id": "quote",
+      "shot": "court",
+      "cap": "“Galata Kulesi'ni alacak eşekler oldukça, ben satarım!”",
+      "pause": 0.2
+    },
+    {
+      "id": "nesin",
+      "shot": "nesin",
+      "cap": "Hatta bir öyküsünde onunla dalga geçen Aziz Nesin'e, “şerefim zedelendi” diye dava açtı!",
+      "pause": 0.3
+    },
+    {
+      "id": "end",
+      "shot": "ending",
+      "cap": "Koca İstanbul'u satan adam, 1984'te öldü… || ve kimsesizler mezarlığına gömüldü.",
+      "pause": 0.35
+    },
+    {
+      "id": "cta",
+      "shot": "cta",
+      "cap": "Sence asıl suçlu kim? Satan mı, alan mı?",
+      "pause": 0.1
+    }
+  ]
+}

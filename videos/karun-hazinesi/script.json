@@ -2,6 +2,73 @@
   "title": "Karun Hazinesi: İki Kez Çalınan Denizatı",
   "voice": "tr_TR-fahrettin-medium",
   "length_scale": 0.95,
+  "keywords": {
+    "red": [
+      "çalındı",
+      "sahte",
+      "mahkûm",
+      "müdür",
+      "lanet",
+      "hapis",
+      "kaçakçı",
+      "talihsizlik",
+      "şüpheli",
+      "ceza",
+      "korumakla"
+    ],
+    "gold": [
+      "altın",
+      "karun",
+      "hazine",
+      "denizat",
+      "broş",
+      "363",
+      "2500",
+      "gümüş",
+      "zengin",
+      "yıldız",
+      "eser",
+      "parça"
+    ],
+    "cyan": [
+      "new",
+      "york",
+      "almanya",
+      "uşak",
+      "metropolitan",
+      "türkiye",
+      "lidya",
+      "güre",
+      "1960",
+      "1966",
+      "1987",
+      "1993",
+      "2006"
+    ]
+  },
+  "music_style": "mystery",
+  "music": [
+    [
+      "vitrine",
+      "intro"
+    ],
+    [
+      "king",
+      "groove"
+    ],
+    [
+      "letter",
+      "tension"
+    ],
+    [
+      "germany",
+      "build"
+    ],
+    [
+      "outro",
+      "groove"
+    ]
+  ],
   "lines": [
     {
       "id": "hook1",

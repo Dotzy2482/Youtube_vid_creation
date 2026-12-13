@@ -25,14 +25,13 @@ bağlanır, örneğin `ctx.at('letter', 'sahte')` "sahte" kelimesinin okunduğu 
 
 ## Yeniden üretmek
 
+Bu video artık ortak motoru kullanıyor (depo kökündeki README'ye bakın):
+
 ```bash
-cd karun-hazinesi
-npm install                      # three.js + fontlar
-pip install piper-tts scipy numpy
-WORKERS=4 bash tools/build.sh    # ~35 dk (CPU, SwiftShader)
+npm install                                  # three.js + fontlar (kökte)
+pip install piper-tts onnx sherpa-onnx scipy numpy
+engine/tools/build.sh videos/karun-hazinesi  # ses -> kareler -> müzik/efekt -> MP4
 ```
 
-Tek kare önizleme: `node tools/render.js stills 5.9 32.9 65` → `build/stills/`.
-
-Yeni bir hikâye için `script.json`'u yazın ve `web/shots.js`'e sahneleri ekleyin.
-Karakter kataloğu (`toon.js` → `SPECS`) ve obje kütüphanesi (`props.js`) olduğu gibi kullanılabilir.
+Not: `output/` içindeki MP4 eski hattın (fahrettin sesi) ürünüdür; yeniden
+üretilirse `script.json`'daki ses ve yeni ses kontrolleri kullanılır.

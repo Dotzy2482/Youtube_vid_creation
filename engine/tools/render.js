@@ -1,14 +1,18 @@
 // Render the page frame by frame with headless Chromium and encode with ffmpeg.
-//   node tools/render.js stills 1.0 5.5 12      -> build/stills/t_XX.png (quick look)
-//   node tools/render.js video [workers]         -> build/video_silent.mp4
+//   node engine/tools/render.js videos/<slug> stills 1.0 5.5 12   -> build/stills/t_XX.png (quick look)
+//   node engine/tools/render.js videos/<slug> sheet 16             -> build/stills/sheet.png (contact sheet)
+//   node engine/tools/render.js videos/<slug> check [step]          -> overlap QA report
+//   node engine/tools/render.js videos/<slug> video [workers]      -> build/video_silent.mp4
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '..');
-const BUILD = path.join(ROOT, 'build');
+const ROOT = path.resolve(__dirname, '..', '..');          // repo root is served
+const VIDEO = path.relative(ROOT, path.resolve(process.argv[2] || 'videos/karun-hazinesi'));
+const BUILD = path.join(ROOT, VIDEO, 'build');
+const ARGS = process.argv.slice(3);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
 
 function serve() {
@@ -27,23 +31,24 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => { console.error('PAGE ERROR', e.message); process.exitCode = 1; });
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('console:', m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/web/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/engine/web/index.html?v=${encodeURIComponent(VIDEO)}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
   const info = await page.evaluate(() => window.setup());
   return { page, info };
 }
 
 async function main() {
-  const mode = process.argv[2] || 'stills';
+  const mode = ARGS[0] || 'stills';
   const srv = await serve();
   const port = srv.address().port;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    if (mode === 'stills') {
+    if (mode === 'stills' || mode === 'sheet') {
       const { page, info } = await openPage(browser, port);
       console.log('setup', info);
       const out = path.join(BUILD, 'stills'); fs.mkdirSync(out, { recursive: true });
-      const times = process.argv.slice(3).map(Number);
+      let times = ARGS.slice(1).map(Number);
+      if (mode === 'sheet') times = [];
       for (const t of times) {
         const t0 = Date.now();
         await page.evaluate((t) => window.renderAt(t), t);
@@ -51,9 +56,38 @@ async function main() {
         await page.screenshot({ path: f, type: 'png' });
         console.log(f, Date.now() - t0, 'ms');
       }
+      if (mode === 'sheet') {
+        const n = Number(ARGS[1] || 16), cols = 4, rows = Math.ceil(n / cols);
+        const files = [];
+        for (let i = 0; i < n; i++) {
+          const t = (i + 0.5) * info.duration / n;
+          await page.evaluate((t) => window.renderAt(t), t);
+          const f = path.join(out, `sheet_${String(i).padStart(2, '0')}.jpg`);
+          await page.screenshot({ path: f, type: 'jpeg', quality: 80 }); files.push(f);
+        }
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(out, 'sheet_%02d.jpg'),
+          '-vf', `scale=270:480,tile=${cols}x${rows}:padding=6`, '-frames:v', '1', path.join(out, 'sheet.png')]);
+        console.log(path.join(out, 'sheet.png'));
+      }
       fs.writeFileSync(path.join(BUILD, 'cues.json'), JSON.stringify(await page.evaluate(() => window.getCues()), null, 1));
+    } else if (mode === 'check') {
+      // overlap QA every `step` seconds: toons inside props/each other, stickers over faces
+      const { page, info } = await openPage(browser, port);
+      const step = Number(ARGS[1] || 0.25);
+      const seen = new Map();
+      for (let t = 0; t < info.duration; t += step) {
+        const r = await page.evaluate((t) => window.checkOverlaps(t), t);
+        for (const i of r.issues) {
+          const key = r.shot + ' ' + JSON.stringify({ ...i, depth: undefined, frac: undefined, dist: undefined, at: undefined });
+          if (!seen.has(key)) seen.set(key, { shot: r.shot, first: t, last: t, worst: i });
+          const e = seen.get(key); e.last = t;
+          if ((i.depth || i.frac || 0) > (e.worst.depth || e.worst.frac || 0)) e.worst = i;
+        }
+      }
+      if (!seen.size) console.log('overlap check: clean');
+      for (const e of seen.values()) console.log(`${e.shot.padEnd(10)} ${e.first.toFixed(2)}-${e.last.toFixed(2)}s  ${JSON.stringify(e.worst)}`);
     } else if (mode === 'video') {
-      const workers = Number(process.argv[3] || 3);
+      const workers = Number(ARGS[1] || 4);
       const probe = await openPage(browser, port);
       const { duration, fps } = probe.info;
       fs.writeFileSync(path.join(BUILD, 'cues.json'), JSON.stringify(await probe.page.evaluate(() => window.getCues()), null, 1));
