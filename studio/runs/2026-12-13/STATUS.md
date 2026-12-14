@@ -1,21 +1,25 @@
-# Durum: kaldığımız yer (2026-12-13)
+# Durum: kaldığımız yer (2026-12-14)
 
 | # | Aşama | Durum |
 |---|---|---|
 | 0 | Brief | ✅ `brief.md` |
-| 1 | Trend araştırması | ⏳ çalışıyor → `studio/trends.md` |
-| 2 | Konu avı (güncel / para / gündelik) | ⏳ çalışıyor → `topics_*.md` |
-| – | Seslendirme araştırması (insanlar ne kullanıyor?) | ⏳ çalışıyor → `studio/voice_research.md` |
-| 3 | Kısa liste | ⏸ bekliyor |
-| 4 | 5–6 senaryo | ⏸ bekliyor |
-| 5 | Jüri (3 kör hakem) + doğrulama | ⏸ bekliyor |
-| 6–13 | Revizyon → ses → storyboard → animasyon → QA → miks → son izleme → teslim | ⏸ bekliyor |
+| 1 | Trend araştırması | ✅ `studio/trends.md` |
+| 2 | Konu avı (güncel / para / gündelik) | ✅ `topics_guncel.md`, `topics_para.md`, `topics_gundelik.md` |
+| – | Seslendirme araştırması | ✅ `studio/voice_research.md` |
+| 3 | Kısa liste | ✅ `shortlist.md` |
+| 4 | 6 senaryo | ✅ `scripts.md` |
+| 5 | Jüri + doğrulama | ✅ `judging_*.md`, `factcheck.md`, `decision.md`: **B (Fatih ve domates) oy birliğiyle** |
+| 6 | Revizyon | ✅ `final_script.md` |
+| 8 | Storyboard | ✅ `storyboard.md` |
+| 7 | Seslendirme | ⏸ **TTS servisi seçimi + API anahtarı bekleniyor** (kullanıcı bilgisayara dönünce) |
+| 9–13 | Animasyon → QA → miks → son izleme → teslim | ⏸ bekliyor |
 
-## Engel
-- **Doğal ses için bir TTS hesabı/anahtarı gerekiyor.** Kullanıcı şu an telefonda;
-  bilgisayara (İstanbul'a) dönünce seçilen servisin anahtarı güvenli formla eklenecek.
-  Bu depo için ayrı bir ortam ("Youtube_vid_creation") oluşturuldu; anahtar oraya kaydedilecek.
+## Döndüğünde
+1. Kullanıcı senaryoyu ve storyboard'u onaylar (ya da başka bir senaryo seçer).
+2. `voice_research.md` → ElevenLabs (1. tercih) ya da Gemini (yedek) için hesap + anahtar, güvenli formla.
+3. Ses testi: aynı metni 2 servis × 2 ses ile oku, kör dinleme ile seç.
+4. Claude: animasyon (yeni karakterler: Fatih, domates ve sebze çetesi, Kolomb, aşçı, genç) → render → QA → teslim.
 
-## Döndüğünde ilk adımlar
-1. `studio/voice_research.md` önerisine göre servisi seç (hesap + API anahtarı).
-2. Claude'a "kaldığımız yerden devam" de: kısa liste → senaryolar → jüri → üretim.
+## Önemli not
+Sülün Osman videosundaki `dfki` Piper sesi CC BY-NC-SA lisanslı (ticari kullanım yok):
+para kazanan bir kanalda kullanılmamalı. Yeni ses seçilince eski videolar da yeniden seslendirilebilir.
